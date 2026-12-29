@@ -32,3 +32,4 @@ main{animation:in .3s}@keyframes in{from{opacity:0}}
 @media(min-width:781px){#bagBtn{order:1}}
 .visual.electrical{outline:1px solid var(--c);outline-offset:-1px}
 .visual.deficient{background:var(--k);color:#8a8b8d;border:2px dashed #8a8b8d}
+img.visual{object-fit:contain;background:var(--c)}
