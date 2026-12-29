@@ -31,3 +31,72 @@ const PRODUCTS = [
   sizes: ["Size 1", "Size 2", "Size 3"],   // placeholders; caps may use ["One size"]
   images: []                    // e.g. ["images/hoodie-front.jpg", "images/hoodie-back.jpg"]
 }));
+
+/* Designs added from supplied sheets */
+[["hoodie-tee-hybrid","potential","Hoodie / Tee Hybrid","A hoodie with a T-shirt layer stitched on top. Clean front, bold back."],
+ ["herringbone-cap","electrical","EE Cap, Herringbone","Script EDL embroidery, a woven power-line motif and a yellow energy line."],
+ ["solar-cap","electrical","Solar Cap","A cap with a fold-out shade, side switch and chin strap."]
+].forEach(([id,collection,name,description])=>PRODUCTS.push({id,collection,name,description,price:null,availability:null,sizes:["Size 1","Size 2","Size 3"]}));
+const PHOTOS = {
+ "potential-hoodie": [
+  "images/hoodie-back.webp",
+  "images/hoodie-front.webp",
+  "images/hoodie-side.webp"
+ ],
+ "hoodie-tee-hybrid": [
+  "images/hybrid-back.webp",
+  "images/hybrid-front.webp",
+  "images/hybrid-worn-front.webp",
+  "images/hybrid-worn-back.webp",
+  "images/hybrid-layer.webp"
+ ],
+ "kinetic-tee": [
+  "images/graffiti-tee-back.webp"
+ ],
+ "motion-tee": [
+  "images/wavy-red-back.webp",
+  "images/wavy-red-front.webp",
+  "images/wavy-black-back.webp",
+  "images/wavy-black-front.webp",
+  "images/wavy-black-worn.webp",
+  "images/wavy-print.webp"
+ ],
+ "output-tee": [
+  "images/block-back.webp",
+  "images/block-front.webp",
+  "images/block-worn-front.webp",
+  "images/block-worn-back.webp",
+  "images/block-label.webp"
+ ],
+ "electrical-cap": [
+  "images/tweed-front.webp",
+  "images/tweed-back.webp",
+  "images/tweed-side.webp",
+  "images/tweed-detail.webp",
+  "images/tweed-colourways.webp"
+ ],
+ "herringbone-cap": [
+  "images/herring-front.webp",
+  "images/herring-back.webp",
+  "images/herring-logo.webp",
+  "images/herring-label.webp"
+ ],
+ "solar-cap": [
+  "images/solar-front.webp",
+  "images/solar-side.webp",
+  "images/solar-back.webp",
+  "images/solar-switch.webp",
+  "images/solar-colourways.webp"
+ ]
+};
+const INFO = { // [colours, details]
+ "potential-hoodie":[["Washed grey-black"],"Heavy cotton, matte washed."],
+ "hoodie-tee-hybrid":[["Washed black"],"Heavyweight cotton blend, oversized fit, kangaroo pocket."],
+ "kinetic-tee":[["Black"]],
+ "motion-tee":[["Red","Black"]],
+ "output-tee":[["Black"],"Heavyweight cotton, about 250 GSM, washed finish."],
+ "electrical-cap":[["Pink tweed","Cream beige","Sky blue","Olive green","Charcoal"],"Tweed / wool blend, cotton lining, adjustable strap."],
+ "herringbone-cap":[["As pictured"]],
+ "solar-cap":[["Pink","Olive","Black","Beige"],"Ripstop shell, aluminium alloy frame, mesh lining."]
+};
+PRODUCTS.forEach(p=>{p.images=PHOTOS[p.id]||[];const i=INFO[p.id];if(i){p.colours=i[0];p.details=i[1]}});
