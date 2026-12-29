@@ -7,20 +7,30 @@ const card=p=>`<a class="card" href="#/product/${p.id}">${visual(p.images[0],p.n
 const rows=a=>`<div class="rows">${a.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>`;
 const head=(t,d,c="yellow")=>`<section class="${c} stack"><h1>${t}</h1><p>${d}</p></section>`;
 
+const get=id=>PRODUCTS.find(p=>p.id===id);
+const plate=p=>`<a class="plate r" href="#/product/${p.id}">${visual(p.images[0],p.name,"","In formulation")}<span>${p.name}<b aria-hidden="true">→</b></span></a>`;
+const CHAPTERS=[["potential","char",["potential-hoodie","hoodie-tee-hybrid"]],["kinetic","yellow",["motion-tee","output-tee","kinetic-tee"]],["electrical","white",["electrical-cap","herringbone-cap","solar-cap"]],["badenergy","red",["badenergy-tracksuit"]],["deficient","",["deficient-concept"]]];
+const LAB=[
+["Potential energy","Energy stored because of position or arrangement, such as a raised weight or a stretched spring.","Readiness: what you hold before you act."],
+["Kinetic energy","Energy of motion, equal to half of mass times speed squared.","Expression: intention becoming visible."],
+["Electrical energy","Energy associated with electric charges and their fields. Circuits and power lines carry it from source to use.","Connection: how one presence reaches another."],
+["Energy transfer","Energy moving between systems, for example as work, heat or radiation.","Influence: a mood that crosses a room."],
+["Energy transformation","Energy changing form, as when a falling object's potential energy becomes kinetic. The total in an isolated system is conserved.","Change: pressure turned into work."],
+["Controlled energy","Not a separate kind of energy. Engineers control when, where and how fast it is transferred, using switches, brakes and valves.","Composure: choosing how your energy lands."],
+["Energy deficient","Not a physics classification. A particular store can run low, like a flat battery, while total energy is conserved.","Depletion: the pause, the presence that has gone quiet."]];
+const lab=i=>{const [t,a,b]=LAB[i];return `<p class="kicker">Principle 0${i+1}</p><h2>${t}</h2><p><b>Physics.</b> ${a}</p><p><b>EDL reading (art, not science).</b> ${b}</p>${i===1?`<label for="v">Move the speed, watch the energy</label><input id="v" type="range" min="1" max="5" value="1"><h3 id="ke" role="status">Speed ×1 = energy ×1</h3>`:""}`};
 const pages={
-home:()=>`<section class="hero"><div class="stack"><h1>Energy is everywhere. We distribute its expression.</h1><p>An exploration of energy through garments, movement, presence and human expression.</p><a class="btn solid" href="#/collections">View collections</a></div>${visual(CONFIG.heroImage,"EDL campaign","","Campaign image to come")}</section>
-<section class="white"><h2>Five expressions of energy</h2><div class="grid">${Object.keys(COLLECTIONS).map(k=>card(PRODUCTS.find(p=>p.collection===k))).join("")}</div></section>
-<section class="stack"><h2>Presence is communication.</h2><p>People carry, express and transfer energy through behaviour, movement and emotion. This is our creative reading of the word, not a physics claim. EDL gives those states a garment. We do not tell you who to become.</p></section>
-<section class="yellow"><h1>Energy works with the eye.</h1></section>
-<section class="char stack"><h2>Global Energy Initiative</h2><p>The institution behind the label: a study of energy, identity and movement through clothing.</p><a class="btn" href="#/initiative">Read about the Initiative</a></section>
-<section class="stack"><h2>Enter the distribution.</h2><a class="btn solid" href="#/collections">Enter the distribution</a></section>`,
-
-collections:q=>{const f=COLLECTIONS[q]?q:"";return head("Collections","The EDL clothing universe, arranged by state of energy.")+`<section class="stack"><div class="chips">${[["","All"],...Object.entries(COLLECTIONS).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a class="btn ${(f||"")===k?"solid":""}" href="#/collections${k?"/"+k:""}">${n}</a>`).join("")}</div>${Object.entries(COLLECTIONS).map(([k,[n,d]],i)=>f&&f!==k?"":`<div class="stack" style="padding-top:2rem"><h2>0${i+1} ${n}</h2><p>${d}</p><div class="grid">${PRODUCTS.filter(p=>p.collection===k).map(card).join("")}</div></div>`).join("")}</section>`},
-
-product:id=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return head("Not found","That garment is not in the distribution. Choose another from Collections.");
+home:()=>`<section class="hero"><div><p class="kicker">Energy Distribution Label · Global Energy Initiative</p><h1>Energy is <em>everywhere.</em></h1><div class="stack"><p>We distribute its expression: a study of energy through garments, movement, presence and human expression.</p><a class="btn solid" href="#/collections">Enter the distribution</a></div></div><img src="${get("potential-hoodie").images[0]}" alt="Potential Energy Hoodie, back view"></section>
+<div class="tick" aria-hidden="true"><div class="kicker">${"Controlled energy · Controlled motion · Distribution of presence · #controlledenergy · ".repeat(6)}</div></div>
+<section class="stack"><p class="kicker">The premise</p><p class="lead r">Human beings carry energy, express it and transfer it. We study how it looks when it is worn.</p><p class="kicker">Five chapters follow</p></section>
+${CHAPTERS.map(([k,c,ids],i)=>`<section class="chapter ${c}"><div class="stack"><div class="num" aria-hidden="true">0${i+1}</div><h2>${COLLECTIONS[k][0]}</h2><p>${COLLECTIONS[k][1]}</p><a class="btn" href="#/collections/${k}">Open chapter</a></div><div class="plates">${ids.map(id=>plate(get(id))).join("")}</div></section>`).join("")}
+<section class="yellow stack"><h1 class="r">Energy works with the eye.</h1><p>Energy is not always visible. Presence is a form of communication.</p><a class="btn" href="#/principles">Study the principles</a></section>
+<section class="chapter"><div class="stack"><p class="kicker">The institution</p><h2>Global Energy Initiative</h2></div><div class="stack"><p class="lead">A long study of energy, identity and movement.</p><a class="btn solid" href="#/initiative">Read about the Initiative</a></div></section>`,
+collections:q=>{const f=COLLECTIONS[q]?q:"";return `<section class="stack"><h1>${f?COLLECTIONS[f][0]:"The collections"}</h1><p>${f?COLLECTIONS[f][1]:"Five chapters of one initiative."}</p><div class="chips">${[["","All"],...Object.entries(COLLECTIONS).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a class="btn ${f===k?"solid":""}" href="#/collections${k?"/"+k:""}">${n}</a>`).join("")}</div></section>`+CHAPTERS.filter(x=>!f||x[0]===f).map(([k,c])=>`<section class="${c}"><h2>${COLLECTIONS[k][0]}</h2><div class="grid">${PRODUCTS.filter(p=>p.collection===k).map(plate).join("")}</div></section>`).join("")},
+product:id=>{const p=get(id);if(!p)return head("Not found","Choose a garment from Collections.");
 const pick=(k,l,a)=>`<div class="chips" role="group" aria-label="${l}"><b>${l}</b>${a.map((v,i)=>`<button data-pick="${k}" aria-pressed="${!i}">${v}</button>`).join("")}</div>`;
-const views=(p.images.length?p.images:[0,1,2]).map((_,i)=>i);
-return `<section class="hero" style="align-items:start"><div class="stack"><div id="shot">${visual(p.images[0],p.name,p.collection,"Front view to come")}</div><div class="chips">${views.map(i=>`<button data-view="${i}" data-id="${id}" aria-pressed="${!i}">View ${i+1}</button>`).join("")}</div></div><div class="stack"><a href="#/collections/${p.collection}">Back to ${COLLECTIONS[p.collection][0]}</a><h2>${p.name}</h2><p>${p.description}</p><h3>${price(p)}</h3><p>Availability: ${p.availability||"to be announced"}<br>${p.details||"Materials and specifications: to be supplied."}</p>${pick("colour","Colour",p.colours)}${pick("size","Size",p.sizes)}<button class="btn solid" data-add="${id}">Add to bag</button><p id="msg" role="status"></p></div></section><section class="char"><h2>Related garments</h2><div class="grid">${PRODUCTS.filter(x=>x.id!==id).sort((a,b)=>(b.collection===p.collection)-(a.collection===p.collection)).slice(0,3).map(card).join("")}</div></section>`},
+return `<section class="product"><div class="stack"><div id="shot">${visual(p.images[0],p.name,"","In formulation")}</div><div class="chips thumbs">${p.images.map((s,i)=>`<button data-view="${i}" data-id="${id}" aria-pressed="${!i}" aria-label="View ${i+1}">${visual(s,"","","")}</button>`).join("")}</div></div><div class="stack info"><a href="#/collections/${p.collection}">← ${COLLECTIONS[p.collection][0]}</a><h1>${p.name}</h1><p>${p.description}</p><h3>${price(p)}</h3><p>Availability: ${p.availability||"to be announced"}<br>${p.details||"Materials and specifications: to be supplied."}</p>${pick("colour","Colour",p.colours)}${pick("size","Size",p.sizes)}<button class="btn solid" data-add="${id}">Add to bag</button><p id="msg" role="status"></p></div></section><section class="char"><h2>Also in distribution</h2><div class="grid">${PRODUCTS.filter(x=>x.id!==id&&x.images.length).sort((a,b)=>(b.collection===p.collection)-(a.collection===p.collection)).slice(0,3).map(plate).join("")}</div></section>`},
+principles:()=>`<section class="stack"><h1>Energy principles</h1><p>Choose a state. Physics first, then our creative interpretation.</p></section><section class="lab char"><div class="tabs" role="group" aria-label="Principles">${LAB.map((x,i)=>`<button data-lab="${i}" aria-pressed="${!i}">${x[0]}</button>`).join("")}</div><div class="panel stack" id="panel" aria-live="polite">${lab(0)}</div></section>`,
 
 initiative:()=>head("Global Energy Initiative","A creative initiative exploring energy, identity, human behaviour, movement and garments.")+`<section>${rows([
 ["Our origin","EDL began from an observation: energy exists beyond electricity, in how people arrive, move and affect a room."],
@@ -32,18 +42,14 @@ initiative:()=>head("Global Energy Initiative","A creative initiative exploring 
 <section class="white stack"><h2>The distribution journey</h2><p>Our intended operating framework, run by energy operators and, in time, distribution agents. It does not describe certified facilities.</p>${rows([
 ["01 Formulation","The idea and energy concept are developed."],["02 Design","The concept becomes a garment and visual identity."],["03 Production","Selected materials and specifications become a physical product."],["04 Quality control","Construction, materials, print and consistency are reviewed."],["05 Distribution","Approved energy units are made available."],["06 Activation","The wearer brings the garment into their world."],["Refill","A returning release or restock. Terms to be defined."]])}</section>`,
 
-principles:()=>head("Energy Principles","Each principle gives the physics first, then our creative interpretation. The interpretation is art, not science.")+`<section>${[
-["Potential energy","Energy stored because of position or arrangement, such as a raised weight or a stretched spring.","Readiness: what you hold before you act."],
-["Kinetic energy","Energy of motion, equal to half of mass times speed squared. Double the speed and it quadruples.","Expression: intention becoming visible."],
-["Electrical energy","Energy associated with electric charges and their fields. Circuits and power lines carry it from source to use.","Connection: how one presence reaches another."],
-["Energy transfer","Energy moving between systems, for example as work, heat or radiation.","Influence: a mood that crosses a room."],
-["Energy transformation","Energy changing form, as when a falling object's potential energy becomes kinetic. The total in an isolated system is conserved.","Change: pressure turned into work."],
-["Controlled energy","Not a separate kind of energy. Engineers control when, where and how fast it is transferred, using switches, brakes and valves.","Composure: choosing how your energy lands."],
-["Energy deficient","Not a physics classification. Total energy is conserved, but a particular store can run low, like a flat battery, and dispersed energy becomes less available to do useful work.","Depletion: the pause, the empty reserve, the presence that has gone quiet. It is not a flaw to hide."]].map(([t,a,b])=>`<div class="rows"><div><h2 style="font-size:clamp(1.3rem,4vw,1.6rem)">${t}</h2><div class="stack"><p><b>Physics.</b> ${a}</p><p style="color:var(--y)"><b>EDL reading.</b> ${b}</p></div></div></div>`).join("")}</section>`,
-
 contact:()=>head("Contact","General, collaboration and distribution enquiries.")+`<section class="stack">${Object.entries(CONFIG.email).map(([n,e])=>`<p><b>${n} enquiries:</b> ${e?`<a href="mailto:${e}">${e}</a>`:"address coming soon"}</p>`).join("")}<p>${Object.entries(CONFIG.social).map(([n,u])=>u?`<a class="btn" href="${u}">${n}</a>`:`${n}: link coming soon`).join("<br>")}</p><h2>Newsletter</h2><form id="news" class="chips"><label for="em">Email</label><input id="em" name="email" type="email" required><button>Subscribe</button></form><p id="msg" role="status"></p><h2 style="color:var(--y)">#controlledenergy</h2></section>`
 };
 
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}));
+document.documentElement.classList.add("js");
+addEventListener("scroll",()=>{$("#line").style.transform=`scaleX(${scrollY/Math.max(1,document.body.scrollHeight-innerHeight)})`},{passive:true});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)}});
+addEventListener("input",e=>{if(e.target.id==="v"){const v=e.target.value;$("#ke").textContent=`Speed ×${v} = energy ×${v*v}`}});
 function route(){const [,r="",a]=location.hash.split("/"),name=pages[r]?r:"home";
 app.innerHTML=pages[name](a);
 const t=name==="product"?(PRODUCTS.find(p=>p.id===a)||{}).name||"Not found":name[0].toUpperCase()+name.slice(1);
@@ -51,7 +57,7 @@ document.title=t+" | Energy Distribution Label";
 $('meta[name=description]').content=name==="product"?(PRODUCTS.find(p=>p.id===a)||{}).description||"":t+": Energy Distribution Label, a study of energy through garments.";
 document.querySelectorAll("nav a").forEach(l=>l.getAttribute("href")==="#/"+(r==="product"?"collections":r)?l.setAttribute("aria-current","page"):l.removeAttribute("aria-current"));
 $("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded",false);
-scrollTo(0,0);app.focus({preventScroll:true})}
+document.querySelectorAll(".r").forEach(e=>io.observe(e));scrollTo(0,0);app.focus({preventScroll:true})}
 
 function draw(){try{localStorage.edlBag=JSON.stringify(bag)}catch{}
 $("#count").textContent=bag.reduce((n,i)=>n+i.q,0);
@@ -63,7 +69,8 @@ if(b.id==="menu")b.setAttribute("aria-expanded",$("#nav").classList.toggle("open
 if(b.id==="bagBtn")$("#bag").showModal();
 if("close" in d)$("#bag").close();
 if(d.pick)press();
-if(d.view){press();const p=PRODUCTS.find(x=>x.id===d.id);$("#shot").innerHTML=visual(p.images[d.view],p.name,p.collection,["Front","Back","Detail"][d.view]+" view to come")}
+if(d.lab){press();$("#panel").innerHTML=lab(+d.lab)}
+if(d.view){press();const p=PRODUCTS.find(x=>x.id===d.id);$("#shot").innerHTML=visual(p.images[d.view],p.name,p.collection,"In formulation")}
 if(d.add){const v=k=>$(`[data-pick=${k}][aria-pressed=true]`).textContent,c=v("colour"),s=v("size");
 const x=bag.find(i=>i.id===d.add&&i.colour===c&&i.size===s);x?x.q++:bag.push({id:d.add,colour:c,size:s,q:1});draw();$("#msg").textContent="Added to bag."}
 if(d.remove){if(--bag[d.remove].q<1)bag.splice(d.remove,1);draw()}});
