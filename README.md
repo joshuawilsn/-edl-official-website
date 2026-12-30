@@ -8,6 +8,7 @@ Live: https://joshuawilsn.github.io/-edl-official-website/
 |---|---|---|
 | `products.js` | Products, collections, contacts | Yes, most changes happen here |
 | `pages.js` | Page wording and layout | With care |
+| `stage2.js` | Development, journal, community, calibration | Yes, lists at the top |
 | `app.js` | Menu, bag, buttons | Rarely |
 | `styles.css` | Colours, type, spacing | With care |
 | `index.html` | The page that loads everything | Rarely |

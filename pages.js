@@ -19,7 +19,7 @@ const LAB=[
 ["Energy transformation","Energy changing form, as when a falling object's potential energy becomes kinetic. The total in an isolated system is conserved.","Change: pressure turned into work."],
 ["Controlled energy","Not a separate kind of energy. Engineers control when, where and how fast it is transferred, using switches, brakes and valves.","Composure: choosing how your energy lands."],
 ["Energy deficient","Not a physics classification. A particular store can run low, like a flat battery, while total energy is conserved.","Depletion: the pause, the presence that has gone quiet."]];
-const lab=i=>{const [t,a,b]=LAB[i];return `<p class="kicker">Principle 0${i+1}</p>
+let lab=i=>{const [t,a,b]=LAB[i];return `<p class="kicker">Principle 0${i+1}</p>
 <h2>${t}</h2>
 <p><b>Physics.</b> ${a}</p>
 <p><b>EDL reading (art, not science).</b> ${b}</p>${i===1?`<label for="v">Move the speed, watch the energy</label><input id="v" type="range" min="1" max="5" value="1"><h3 id="ke" role="status">Speed ×1 = energy ×1</h3>`:""}`};

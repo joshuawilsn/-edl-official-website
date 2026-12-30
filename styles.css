@@ -423,3 +423,22 @@ main {
     order:1
   }
 }
+
+/* ---------- Stage 2 ---------- */
+.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory}
+.strip a{flex:0 0 min(70vw,320px);scroll-snap-align:start;text-decoration:none}
+.time{list-style:none;padding:0;counter-reset:s;border-left:2px solid var(--y)}
+.time li{counter-increment:s;padding:0 0 3rem 1.5rem}
+.time li::before{content:counter(s,decimal-leading-zero);color:var(--y);font-weight:900}
+.tag{background:var(--w);color:#000;aspect-ratio:3/4;display:grid;place-content:center;text-align:center;font-weight:900;border-top:14px solid var(--y);padding:1rem}
+.wave{width:100%;max-width:420px;fill:none;stroke:var(--y);stroke-width:3}
+.wave path{stroke-dasharray:12 6;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.hero{overflow:hidden}
+.hero>img{animation:settle 2.4s ease-out both}
+.hero h1{animation:rise 1s ease-out both}
+@keyframes settle{from{transform:scale(1.08)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+footer a{margin-right:1.2rem}
+@media(min-width:861px) and (max-width:1180px){header nav{gap:.8rem}header nav a{font-size:.72rem}}
+section>h1{font-size:clamp(2.4rem,10.5vw,8rem)}
