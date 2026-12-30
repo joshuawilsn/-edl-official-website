@@ -47,7 +47,7 @@ const PRODUCTS = [
   colours: ["Washed grey-black"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "Heavy cotton, matte washed.",
-  images: ["images/hoodie-back.webp","images/hoodie-front.webp","images/hoodie-side.webp"]
+  images: ["hoodie-back.webp","hoodie-front.webp","hoodie-side.webp"]
 },
 {
   id: "kinetic-tee",
@@ -59,7 +59,7 @@ const PRODUCTS = [
   colours: ["Black"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "",
-  images: ["images/graffiti-tee-back.webp"]
+  images: ["graffiti-tee-back.webp"]
 },
 {
   id: "motion-tee",
@@ -71,7 +71,7 @@ const PRODUCTS = [
   colours: ["Red","Black"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "",
-  images: ["images/wavy-red-back.webp","images/wavy-red-front.webp","images/wavy-black-back.webp","images/wavy-black-front.webp","images/wavy-black-worn.webp","images/wavy-print.webp"]
+  images: ["wavy-red-back.webp","wavy-red-front.webp","wavy-black-back.webp","wavy-black-front.webp","wavy-black-worn.webp","wavy-print.webp"]
 },
 {
   id: "output-tee",
@@ -83,7 +83,7 @@ const PRODUCTS = [
   colours: ["Black"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "Heavyweight cotton, about 250 GSM, washed finish.",
-  images: ["images/block-back.webp","images/block-front.webp","images/block-worn-front.webp","images/block-worn-back.webp","images/block-label.webp"]
+  images: ["block-back.webp","block-front.webp","block-worn-front.webp","block-worn-back.webp","block-label.webp"]
 },
 {
   id: "electrical-cap",
@@ -95,7 +95,7 @@ const PRODUCTS = [
   colours: ["Pink tweed","Cream beige","Sky blue","Olive green","Charcoal"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "Tweed / wool blend, cotton lining, adjustable strap.",
-  images: ["images/tweed-front.webp","images/tweed-back.webp","images/tweed-side.webp","images/tweed-detail.webp","images/tweed-colourways.webp"]
+  images: ["tweed-front.webp","tweed-back.webp","tweed-side.webp","tweed-detail.webp","tweed-colourways.webp"]
 },
 {
   id: "grid-garment",
@@ -119,7 +119,7 @@ const PRODUCTS = [
   colours: ["Colour A","Colour B"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "",
-  images: ["images/badenergy-concept.svg"]
+  images: ["badenergy-concept.svg"]
 },
 {
   id: "deficient-concept",
@@ -131,7 +131,7 @@ const PRODUCTS = [
   colours: ["Colour A","Colour B"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "",
-  images: ["images/deficient-concept.svg"]
+  images: ["deficient-concept.svg"]
 },
 {
   id: "hoodie-tee-hybrid",
@@ -143,7 +143,7 @@ const PRODUCTS = [
   colours: ["Washed black"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "Heavyweight cotton blend, oversized fit, kangaroo pocket.",
-  images: ["images/hybrid-back.webp","images/hybrid-front.webp","images/hybrid-worn-front.webp","images/hybrid-worn-back.webp","images/hybrid-layer.webp"]
+  images: ["hybrid-back.webp","hybrid-front.webp","hybrid-worn-front.webp","hybrid-worn-back.webp","hybrid-layer.webp"]
 },
 {
   id: "herringbone-cap",
@@ -155,7 +155,7 @@ const PRODUCTS = [
   colours: ["As pictured"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "",
-  images: ["images/herring-front.webp","images/herring-back.webp","images/herring-logo.webp","images/herring-label.webp"]
+  images: ["herring-front.webp","herring-back.webp","herring-logo.webp","herring-label.webp"]
 },
 {
   id: "solar-cap",
@@ -167,6 +167,6 @@ const PRODUCTS = [
   colours: ["Pink","Olive","Black","Beige"],
   sizes: ["Size 1","Size 2","Size 3"],
   details: "Ripstop shell, aluminium alloy frame, mesh lining.",
-  images: ["images/solar-front.webp","images/solar-side.webp","images/solar-back.webp","images/solar-switch.webp","images/solar-colourways.webp"]
+  images: ["solar-front.webp","solar-side.webp","solar-back.webp","solar-switch.webp","solar-colourways.webp"]
 }
 ];
